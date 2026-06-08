@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destiny Girls Hostel — Safe & Comfortable Living in Indore</title>
+<meta name="description" content="Destiny Girls Hostel — Safe, affordable, study-friendly accommodation for female students & working professionals in Bhawarkua, Indore. Food & electricity included.">
+
+<!-- General Sans via Fontshare CDN -->
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap" rel="stylesheet">
+
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<!-- Lenis smooth scroll -->
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<!-- Splitting.js -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.css">
+<script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
+<!-- Vanilla Tilt -->
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+
+<style>
+/* ─── TOKENS ─── */
+:root {
+  --canvas:    #F6F3EE;
+  --ink:       #111111;
+  --ink-60:    rgba(17,17,17,.58);
+  --ink-30:    rgba(17,17,17,.28);
+  --dark:      #0E1318;
+  --accent:    #D97A2B;
+  --micro:     #B9B2CC;
+  --border:    #E6E1D8;
+  --white:     #FFFFFF;
+
+  --ff: 'General Sans', system-ui, sans-serif;
+
+  --r: 12px;
+  --pad-x: clamp(22px,6vw,84px);
+  --pad-y: clamp(64px,8vw,108px);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size:16px; }
+body {
+  font-family: var(--ff);
+  background: var(--canvas);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+/* subtle grain */
+body::after {
+  content:'';
+  position:fixed; inset:0; z-index:9998;
+  pointer-events:none; opacity:.018;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a { text-decoration:none; color:inherit; }
+img { display:block; max-width:100%; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width:2px; }
+::-webkit-scrollbar-track { background: var(--canvas); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius:4px; }
+
+/* ─── CUSTOM CURSOR ─── */
+.cur { display:none; }
+@media (hover:hover) and (pointer:fine) {
+  body { cursor:none; }
+  .cur {
+    display:block; position:fixed; z-index:9999;
+    pointer-events:none; border-radius:50%;
+    transform:translate(-50%,-50%);
+  }
+  .cur-dot {
+    width:4px; height:4px;
+    background:var(--accent);
+    transition: opacity .2s;
+  }
+  .cur-ring {
+    width:24px; height:24px;
+    border:1px solid rgba(217,122,43,.35);
+    background:transparent;
+    transition:width .35s cubic-bezier(.23,1,.32,1),
+               height .35s cubic-bezier(.23,1,.32,1),
+               border-color .3s;
+  }
+  body:has(a:hover) .cur-ring,
+  body:has(button:hover) .cur-ring {
+    width:42px; height:42px;
+    border-color:rgba(217,122,43,.6);
+  }
+}
+
+/* ─── NAV ─── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 28px var(--pad-x);
+  transition: padding .4s, background .4s, backdrop-filter .4s, border-color .4s;
+  border-bottom: 1px solid transparent;
+}
+nav.scrolled {
+  padding: 16px var(--pad-x);
+  background: rgba(246,243,238,.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom-color: var(--border);
+}
+
+.nav-logo {
+  font-family: var(--ff);
+  font-size: clamp(1rem,2.2vw,1.25rem);
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--white);
+  transition: color .3s;
+}
+nav.scrolled .nav-logo { color: var(--ink); }
+
+.nav-logo sup {
+  font-family: var(--ff);
+  font-size: .42rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  vertical-align: super;
+  margin-left: 5px;
+}
+
+.nav-right { display:flex; gap:10px; align-items:center; }
+
+.nav-call {
+  font-size:.63rem; letter-spacing:.14em; text-transform:uppercase;
+  font-weight:500; color:rgba(255,255,255,.6);
+  padding:9px 18px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:40px;
+  transition:all .25s;
+}
+nav.scrolled .nav-call { color:var(--ink-60); border-color:var(--border); }
+.nav-call:hover { border-color:var(--accent); color:var(--accent) !important; }
+
+.nav-book {
+  font-size:.63rem; letter-spacing:.16em; text-transform:uppercase;
+  font-weight:600; color:var(--white);
+  padding:10px 24px;
+  background:var(--accent);
+  border-radius:40px;
+  transition:all .25s;
+}
+.nav-book:hover { background:#c26a1e; transform:translateY(-1px); }
+
+/* ─── HERO ─── */
+.hero {
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  overflow:hidden;
+}
+
+.hero-bg {
+  position:absolute; inset:0;
+  background:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1600&q=80') center/cover no-repeat;
+  transform:scale(1.04);
+  will-change:transform;
+}
+
+.hero-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(
+    155deg,
+    rgba(8,10,14,.82) 0%,
+    rgba(8,10,14,.55) 45%,
+    rgba(8,10,14,.28) 100%
+  );
+}
+
+/* thin vertical accent line */
+.hero-line {
+  position:absolute;
+  left: var(--pad-x);
+  top: 0; bottom: 0;
+  width:1px;
+  background:linear-gradient(to bottom, transparent 0%, rgba(217,122,43,.2) 30%, rgba(217,122,43,.2) 70%, transparent 100%);
+  z-index:2;
+  pointer-events:none;
+}
+
+.hero-content {
+  position:relative; z-index:2;
+  padding: 0 var(--pad-x) clamp(64px,8vw,96px);
+  padding-left: calc(var(--pad-x) + 28px);
+  max-width: 860px;
+}
+
+/* ── TYPEWRITER eyebrow ── */
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:14px;
+  font-size:.7rem; letter-spacing:.4em; text-transform:uppercase;
+  color:var(--accent); font-weight:500;
+  margin-bottom:30px;
+  opacity:0; transform:translateY(18px);
+}
+.hero-eyebrow::before {
+  content:'';
+  width:28px; height:1px;
+  background:var(--accent);
+}
+#typedText::after {
+  content:'|';
+  animation: blink .7s step-end infinite;
+  opacity:1;
+  color:var(--accent);
+}
+@keyframes blink { 50% { opacity:0; } }
+
+/* hero h1 — word-split ready */
+.hero-h1 {
+  font-size:clamp(3rem,9.5vw,7.6rem);
+  font-weight:700;
+  line-height:1.0;
+  color:var(--white);
+  letter-spacing:-.03em;
+  margin-bottom:26px;
+  overflow:hidden;
+}
+.hero-h1 .word { display:inline-block; overflow:hidden; vertical-align:bottom; }
+.hero-h1 .word .char { display:inline-block; transform:translateY(110%); will-change:transform; }
+.hero-h1 em { font-style:normal; font-weight:200; color:rgba(255,255,255,.55); }
+
+.hero-sub {
+  font-size:clamp(.9rem,1.9vw,1.05rem);
+  line-height:1.85;
+  color:rgba(255,255,255,.88);
+  max-width:460px;
+  margin-bottom:50px;
+  font-weight:400;
+  letter-spacing:.015em;
+  opacity:0; transform:translateY(18px);
+}
+
+.hero-cta {
+  display:flex; gap:12px; flex-wrap:wrap; align-items:center;
+  opacity:0; transform:translateY(16px);
+}
+
+/* CTA buttons */
+.btn-primary {
+  padding:14px 38px;
+  background:var(--accent);
+  color:var(--white);
+  border-radius:40px;
+  font-size:.67rem; font-weight:600;
+  letter-spacing:.18em; text-transform:uppercase;
+  transition:all .3s cubic-bezier(.23,1,.32,1);
+  border:none; cursor:pointer;
+}
+.btn-primary:hover { background:#c26a1e; transform:translateY(-2px); box-shadow:0 14px 36px rgba(217,122,43,.28); }
+
+.btn-ghost {
+  padding:13px 28px;
+  border:1px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.62);
+  border-radius:40px;
+  font-size:.67rem; font-weight:400;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  transition:all .25s;
+  display:flex; align-items:center; gap:9px;
+}
+.btn-ghost:hover { border-color:var(--accent); color:var(--accent); }
+.btn-ghost-dark {
+  padding:13px 28px;
+  border:1px solid var(--border);
+  color:var(--ink-60);
+  border-radius:40px;
+  font-size:.67rem; font-weight:400;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  transition:all .25s;
+  display:inline-flex; align-items:center; gap:9px;
+}
+.btn-ghost-dark:hover { border-color:var(--accent); color:var(--accent); }
+
+/* hero rating pill */
+.hero-rating {
+  position:absolute;
+  bottom:clamp(64px,8vw,96px);
+  right:var(--pad-x);
+  z-index:2;
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.08);
+  padding:18px 24px;
+  border-radius:var(--r);
+  opacity:0;
+  text-align:center;
+}
+.hero-rating-num {
+  font-size:2.8rem; font-weight:700;
+  color:var(--white); line-height:1;
+}
+.hero-rating-stars {
+  color:var(--accent); font-size:.78rem;
+  margin:6px 0 4px;
+  letter-spacing:3px;
+}
+.hero-rating-sub {
+  font-size:.58rem; letter-spacing:.24em; text-transform:uppercase;
+  color:rgba(255,255,255,.36); font-weight:400;
+}
+
+/* ─── MEANING STRIP ─── */
+.meaning-strip {
+  background:var(--dark);
+  padding: 26px var(--pad-x);
+  display:flex; align-items:center;
+  gap:clamp(16px,4vw,60px);
+  border-top:1px solid rgba(217,122,43,.08);
+  border-bottom:1px solid rgba(217,122,43,.08);
+  overflow:hidden;
+}
+.meaning-word {
+  font-size:clamp(1rem,2.2vw,1.5rem);
+  font-weight:700; letter-spacing:.22em;
+  text-transform: uppercase;
+  color:var(--accent);
+  white-space:nowrap; flex-shrink:0;
+}
+.meaning-sep {
+  width:1px; height:30px;
+  background:rgba(217,122,43,.2);
+  flex-shrink:0;
+}
+.meaning-text {
+  font-size:clamp(.76rem,1.5vw,.88rem);
+  color:rgba(255,255,255,.36);
+  font-weight:300;
+  letter-spacing:.025em;
+  line-height:1.8;
+  max-width:560px;
+}
+.meaning-text strong {
+  color:rgba(255,255,255,.7);
+  font-weight:500;
+  letter-spacing:.04em;
+}
+
+/* ─── STATS ─── */
+.stats-bar {
+  background:var(--dark);
+  padding: 52px var(--pad-x);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.stat {
+  padding:0 32px;
+  border-right:1px solid rgba(255,255,255,.05);
+}
+.stat:first-child { padding-left:0; }
+.stat:last-child { border-right:none; }
+
+.stat-n {
+  font-size:clamp(2.4rem,5vw,4.2rem);
+  font-weight:700;
+  color:var(--accent);
+  line-height:1; display:block;
+  margin-bottom:10px;
+  letter-spacing:-.03em;
+}
+.stat-n .star {
+  font-size:clamp(.9rem,1.8vw,1.4rem);
+  color:var(--accent);
+  opacity:.5;
+  vertical-align:baseline;
+  font-weight:400;
+}
+.stat-l {
+  font-size:.62rem; letter-spacing:.28em; text-transform:uppercase;
+  color:rgba(255,255,255,.28); font-weight:500;
+}
+
+/* ─── SECTIONS ─── */
+.section { padding:var(--pad-y) var(--pad-x); }
+.section-dark { background:var(--dark); }
+.section-alt { background:var(--border); }
+
+/* label tag — accent only, minimal */
+.label-tag {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:.6rem; letter-spacing:.4em; text-transform:uppercase;
+  color:var(--accent); font-weight:600;
+  margin-bottom:18px;
+}
+.label-tag::before {
+  content:'';
+  width:24px; height:1px;
+  background:var(--accent);
+}
+
+/* headings with General Sans weight contrast */
+.heading-xl {
+  font-size:clamp(2.4rem,6vw,5rem);
+  line-height:1.04;
+  letter-spacing:-.025em;
+  color:var(--ink); margin-bottom:18px;
+}
+/* first word heavy, middle words light, last word heavy — via JS */
+.heading-xl .hw-bold { font-weight:700; }
+.heading-xl .hw-light { font-weight:200; }
+.heading-xl.white { color:var(--white); }
+/* word-split chars */
+.heading-xl .word { display:inline-block; overflow:hidden; vertical-align:bottom; }
+.heading-xl .word .char { display:inline-block; will-change:transform; }
+
+.body-text {
+  font-size:.95rem; line-height:2.05;
+  color:var(--ink-60); font-weight:300;
+  max-width:480px;
+  letter-spacing:.012em;
+}
+.body-text.white { color:rgba(255,255,255,.38); }
+
+/* ─── WHY SECTION ─── */
+.why-intro { max-width:560px; margin-bottom:48px; }
+
+.why-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+}
+
+.why-card {
+  background:var(--white);
+  padding:clamp(26px,3vw,42px) clamp(22px,2.5vw,38px);
+  transition:background .3s;
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+  position:relative;
+  overflow:hidden;
+}
+.why-card::after {
+  content:'';
+  position:absolute; left:0; top:0; bottom:0;
+  width:2px;
+  background:var(--accent);
+  transform:scaleY(0);
+  transform-origin:bottom;
+  transition:transform .4s cubic-bezier(.23,1,.32,1);
+}
+.why-card:hover { background:#faf9f6; }
+.why-card:hover::after { transform:scaleY(1); }
+
+.why-icon {
+  width:34px; height:34px;
+  flex-shrink:0;
+  margin-top:3px;
+  opacity:.5;
+  transition:opacity .3s;
+}
+.why-card:hover .why-icon { opacity:1; }
+.why-icon svg {
+  width:100%; height:100%;
+  stroke:var(--ink);
+  fill:none;
+  stroke-width:1.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.why-text h3 {
+  font-size:1rem; font-weight:600;
+  color:var(--ink); margin-bottom:8px; line-height:1.25;
+  letter-spacing:-.01em;
+}
+.why-text p {
+  font-size:.86rem; line-height:1.88;
+  color:var(--ink-60); font-weight:300;
+  letter-spacing:.01em;
+}
+
+/* ─── ROOMS ─── */
+.rooms-intro {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px; align-items:end;
+  margin-bottom:68px;
+}
+
+.rooms-grid {
+  display:grid;
+  grid-template-columns:1.25fr 1fr 1fr;
+  gap:16px;
+  align-items:start;
+}
+
+.room-card {
+  border-radius:var(--r);
+  overflow:hidden;
+  background:var(--white);
+  border:1px solid var(--border);
+  transform-style: preserve-3d;
+  transition:border-color .3s, box-shadow .4s;
+  will-change: transform;
+}
+.room-card:hover { border-color:rgba(217,122,43,.3); box-shadow:0 20px 48px rgba(17,17,17,.07); }
+.room-card.offset { margin-top:32px; }
+.room-card.featured { border-top:2px solid var(--accent); }
+
+.room-img { overflow:hidden; position:relative; }
+.room-img img {
+  width:100%; height:200px;
+  object-fit:cover;
+  transition:transform .6s cubic-bezier(.23,1,.32,1);
+}
+.room-card.featured .room-img img { height:260px; }
+.room-card:hover .room-img img { transform:scale(1.04); }
+
+.room-badge {
+  position:absolute; top:12px; left:12px;
+  background:var(--accent);
+  color:var(--white);
+  font-size:.56rem; letter-spacing:.22em; text-transform:uppercase;
+  padding:5px 12px; border-radius:30px; font-weight:600;
+}
+
+.room-body { padding:22px 22px 26px; }
+
+.room-price {
+  font-size:2rem; font-weight:700;
+  color:var(--ink); line-height:1; margin-bottom:4px;
+  letter-spacing:-.025em;
+}
+.room-price span {
+  font-size:.68rem;
+  color:var(--ink-30); font-weight:400;
+  letter-spacing:.1em; text-transform:uppercase;
+}
+
+.room-name {
+  font-size:.6rem; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--accent); font-weight:600;
+  margin-bottom:16px;
+}
+
+.room-features {
+  list-style:none; display:flex; flex-direction:column;
+  gap:7px; margin-bottom:22px;
+}
+.room-features li {
+  font-size:.82rem; color:var(--ink-60); font-weight:300;
+  display:flex; align-items:center; gap:10px;
+  letter-spacing:.01em; line-height:1.5;
+}
+.room-features li::before {
+  content:'';
+  width:12px; height:1px;
+  background:var(--micro); flex-shrink:0;
+}
+
+.btn-enquire {
+  display:block; width:100%; padding:11px;
+  text-align:center; border-radius:40px;
+  background:var(--ink); color:var(--white);
+  font-size:.64rem; letter-spacing:.2em; text-transform:uppercase; font-weight:500;
+  transition:all .25s;
+}
+.btn-enquire:hover { background:var(--accent); }
+
+/* ─── GALLERY ─── */
+.gallery-section { background:var(--dark); padding:clamp(48px,6vw,80px) 0; }
+.gallery-header { padding:0 var(--pad-x) 40px; }
+
+.gallery-strip {
+  display:flex; gap:8px;
+  padding:0 var(--pad-x);
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  cursor:grab;
+}
+.gallery-strip:active { cursor:grabbing; }
+.gallery-strip::-webkit-scrollbar { display:none; }
+
+.g-frame {
+  flex:0 0 auto;
+  scroll-snap-align:start;
+  border-radius:10px;
+  overflow:hidden;
+  position:relative;
+}
+.g-frame.t { width:clamp(200px,26vw,290px); height:clamp(300px,40vw,410px); }
+.g-frame.w { width:clamp(260px,34vw,380px); height:clamp(300px,40vw,410px); }
+.g-frame.s { width:clamp(170px,20vw,230px); height:clamp(300px,40vw,410px); }
+
+.g-frame img {
+  width:100%; height:100%;
+  object-fit:cover;
+  transition:transform .6s cubic-bezier(.23,1,.32,1);
+}
+.g-frame:hover img { transform:scale(1.05); }
+
+/* clip-path reveal overlay */
+.g-frame .g-clip {
+  position:absolute; inset:0;
+  background:var(--dark);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path .9s cubic-bezier(.77,0,.18,1);
+  pointer-events:none;
+}
+.g-frame.revealed .g-clip { clip-path: inset(0 0 100% 0); }
+
+.g-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(14,19,24,.55) 0%, transparent 55%);
+  opacity:0; transition:opacity .3s;
+}
+.g-frame:hover .g-overlay { opacity:1; }
+
+.gallery-hint {
+  text-align:center; padding:22px 0 0;
+  font-size:.58rem; letter-spacing:.34em; text-transform:uppercase;
+  color:rgba(255,255,255,.14);
+  font-weight:400;
+}
+
+/* ─── FACILITIES GRID ─── */
+.facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-top: 56px;
+}
+.fac-card {
+  background: var(--white);
+  padding: clamp(28px,3vw,44px) clamp(24px,2.5vw,40px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: background .3s;
+  position: relative;
+  overflow: hidden;
+}
+.fac-card::after {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .4s cubic-bezier(.23,1,.32,1);
+}
+.fac-card:hover { background: #faf9f6; }
+.fac-card:hover::after { transform: scaleY(1); }
+
+.fac-icon {
+  width: 40px; height: 40px;
+  background: rgba(217,122,43,.08);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.fac-icon svg {
+  width: 20px; height: 20px;
+  stroke: var(--accent); fill: none;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.fac-title {
+  font-size: .95rem; font-weight: 600;
+  color: var(--ink); letter-spacing: -.01em;
+  line-height: 1.2;
+}
+.fac-items {
+  display: flex; flex-direction: column; gap: 6px;
+  list-style: none;
+}
+.fac-items li {
+  font-size: .82rem; color: var(--ink-60); font-weight: 300;
+  letter-spacing: .01em; line-height: 1.6;
+  display: flex; align-items: center; gap: 8px;
+}
+.fac-items li::before {
+  content: '';
+  width: 3px; height: 3px;
+  background: var(--accent); border-radius: 50%; flex-shrink: 0;
+}
+@media (max-width: 768px) {
+  .facilities-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+  .founder-grid { grid-template-columns: 1fr !important; gap: 44px !important; }
+}
+@media (max-width: 480px) {
+  .facilities-grid { grid-template-columns: 1fr; }
+}
+.amenities-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px; align-items:start;
+}
+.amenities-img {
+  position:sticky; top:110px;
+  border-radius:var(--r);
+  overflow:hidden;
+}
+.amenities-img img {
+  width:100%; display:block;
+  transition:transform .6s;
+}
+.amenities-img:hover img { transform:scale(1.03); }
+
+.am-list { display:flex; flex-direction:column; }
+.am-row {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+  transition:padding-left .25s;
+  cursor:default;
+}
+.am-row:first-child { border-top:1px solid var(--border); }
+.am-row:hover { padding-left:6px; }
+
+.am-row-name {
+  font-size:.9rem; font-weight:400;
+  display:flex; align-items:center; gap:12px;
+  letter-spacing:.01em;
+}
+/* micro accent as dot */
+.am-dot {
+  width:4px; height:4px;
+  background:var(--micro);
+  border-radius:50%; flex-shrink:0;
+}
+.am-row-badge {
+  font-size:.58rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--ink-30); font-weight:500;
+}
+
+/* ─── LOCATION ─── */
+.location-layout {
+  display:grid;
+  grid-template-columns:1fr 1.35fr;
+  gap:60px; align-items:start;
+}
+.contact-stack { display:flex; flex-direction:column; }
+.contact-row {
+  display:flex; gap:16px; align-items:flex-start;
+  padding:20px 0;
+  border-bottom:1px solid var(--border);
+}
+.contact-row:first-child { border-top:1px solid var(--border); }
+.contact-row:last-child { border-bottom:none; }
+
+.c-icon {
+  width:34px; height:34px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+  margin-top:2px;
+}
+.c-icon svg {
+  width:15px; height:15px;
+  stroke:var(--ink-60); fill:none;
+  stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;
+}
+.c-body strong {
+  display:block;
+  font-size:.58rem; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--accent); font-weight:600;
+  margin-bottom:6px;
+}
+.c-body a, .c-body p {
+  font-size:.9rem; color:var(--ink);
+  line-height:1.75; font-weight:300;
+  letter-spacing:.01em;
+}
+.c-body a:hover { color:var(--accent); }
+
+.map-frame {
+  border-radius:var(--r);
+  overflow:hidden;
+  border:1px solid var(--border);
+  height:380px;
+}
+.map-frame iframe { width:100%; height:100%; border:none; display:block; }
+
+/* ─── BOOKING ─── */
+.booking-section { background:var(--dark); padding:var(--pad-y) var(--pad-x); }
+.booking-inner {
+  display:grid;
+  grid-template-columns:1fr 1.05fr;
+  gap:80px; align-items:center;
+}
+
+.booking-bullets {
+  display:flex; flex-direction:column; gap:12px;
+  margin-top:34px;
+}
+.booking-bullet {
+  display:flex; align-items:center; gap:14px;
+  color:rgba(255,255,255,.36); font-size:.86rem; font-weight:300;
+  letter-spacing:.01em; line-height:1.5;
+}
+.booking-bullet::before {
+  content:'';
+  width:14px; height:1px;
+  background:var(--micro);
+  flex-shrink:0;
+}
+
+.form-card {
+  background:var(--white);
+  border-radius:16px;
+  padding:clamp(26px,4vw,46px);
+  border:1px solid var(--border);
+}
+.f-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+.f-row.full { grid-template-columns:1fr; }
+.fg { display:flex; flex-direction:column; gap:6px; }
+.fg label {
+  font-size:.58rem; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--ink-30); font-weight:600;
+}
+.fg input, .fg textarea, .fg select {
+  padding:11px 14px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-family:var(--ff);
+  font-size:.88rem; color:var(--ink);
+  background:var(--canvas);
+  outline:none;
+  font-weight:300;
+  letter-spacing:.01em;
+  transition:border-color .2s, background .2s;
+  -webkit-appearance:none;
+}
+.fg input:focus, .fg textarea:focus, .fg select:focus {
+  border-color:var(--accent);
+  background:var(--white);
+}
+.fg textarea { resize:vertical; min-height:82px; }
+
+.btn-send {
+  width:100%; padding:14px;
+  background:var(--ink); color:var(--white);
+  border:none; border-radius:40px;
+  font-family:var(--ff);
+  font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; font-weight:600;
+  cursor:pointer; margin-top:8px;
+  transition:all .25s;
+}
+.btn-send:hover { background:var(--accent); transform:translateY(-2px); }
+
+/* ─── FOOTER ─── */
+footer {
+  background:#080c10;
+  padding:clamp(48px,7vw,80px) var(--pad-x) clamp(24px,4vw,40px);
+}
+.footer-grid {
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr;
+  gap:60px;
+  padding-bottom:44px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.footer-brand {
+  font-size:1.2rem; font-weight:700;
+  color:var(--white);
+  letter-spacing:.22em;
+  text-transform: uppercase;
+  margin-bottom:14px;
+}
+.footer-desc {
+  font-size:.84rem; line-height:1.95;
+  color:rgba(255,255,255,.26); font-weight:300;
+  max-width:270px; margin-bottom:26px;
+  letter-spacing:.012em;
+}
+.footer-socials { display:flex; gap:8px; }
+.soc {
+  width:32px; height:32px;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:7px;
+  display:flex; align-items:center; justify-content:center;
+  color:rgba(255,255,255,.28);
+  transition:all .2s;
+}
+.soc svg { width:14px; height:14px; fill:currentColor; }
+.soc:hover { border-color:var(--accent); color:var(--accent); }
+
+.footer-col-title {
+  font-size:.58rem; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--accent); font-weight:600;
+  margin-bottom:18px;
+}
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-col ul li a {
+  font-size:.86rem; color:rgba(255,255,255,.26);
+  font-weight:300; transition:color .2s;
+  letter-spacing:.01em;
+}
+.footer-col ul li a:hover { color:rgba(255,255,255,.7); }
+
+.footer-bottom {
+  display:flex; justify-content:space-between; align-items:center;
+  padding-top:26px;
+  font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
+  color:rgba(255,255,255,.12);
+  font-weight:400;
+  flex-wrap:wrap; gap:8px;
+}
+
+/* ─── WHATSAPP FLOAT ─── */
+.wa-float {
+  position:fixed; bottom:22px; right:22px; z-index:400;
+  width:48px; height:48px;
+  background:#25D366;
+  border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 22px rgba(37,211,102,.28);
+  transition:transform .3s cubic-bezier(.23,1,.32,1), box-shadow .3s;
+}
+.wa-float:hover { transform:translateY(-3px) scale(1.04); box-shadow:0 14px 32px rgba(37,211,102,.34); }
+.wa-float svg { width:22px; fill:white; }
+
+/* ─── LIGHTBOX ─── */
+.lbx {
+  position:fixed; inset:0; z-index:9000;
+  background:rgba(5,7,10,.96);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none;
+  transition:opacity .3s;
+}
+.lbx.on { opacity:1; pointer-events:all; }
+.lbx img { max-width:90vw; max-height:88vh; border-radius:9px; }
+.lbx-close {
+  position:absolute; top:22px; right:26px;
+  font-size:1.5rem; color:rgba(255,255,255,.4);
+  background:none; border:none; cursor:pointer; line-height:1;
+  transition:color .2s;
+}
+.lbx-close:hover { color:var(--white); }
+
+/* ─── SCROLL REVEAL initial states ─── */
+.reveal { opacity:0; transform:translateY(28px); }
+.reveal.from-left  { transform:translateX(-32px); opacity:0; }
+.reveal.from-right { transform:translateX(32px); opacity:0; }
+.reveal.scale-in   { transform:scale(.97); opacity:0; }
+
+/* ─── UNDERLINE WIPE ─── */
+.underline-wipe {
+  position:relative; display:inline;
+}
+.underline-wipe::after {
+  content:'';
+  position:absolute;
+  left:0; bottom:-3px;
+  height:1px;
+  width:100%;
+  background:var(--accent);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .6s cubic-bezier(.77,0,.18,1);
+}
+.underline-wipe.wiped::after { transform:scaleX(1); }
+
+/* ─── MOBILE ─── */
+@media (max-width:768px) {
+  .hero-rating { display:none; }
+  .hero-line { display:none; }
+  .stats-bar {
+    grid-template-columns:1fr 1fr;
+    gap:0; padding:40px var(--pad-x);
+  }
+  .stat { border-right:none; border-bottom:1px solid rgba(255,255,255,.05); padding:20px 0; }
+  .stat:nth-child(3), .stat:nth-child(4) { border-bottom:none; padding-bottom:0; }
+  .stat:nth-child(1), .stat:nth-child(2) { padding-top:0; }
+  .stat:nth-child(odd) { border-right:1px solid rgba(255,255,255,.05); padding-right:20px; }
+  .stat:nth-child(even) { padding-left:20px; }
+  .stat:first-child { padding-left:0; }
+  .meaning-strip { flex-direction:column; align-items:flex-start; gap:10px; }
+  .meaning-sep { display:none; }
+  .why-grid { grid-template-columns:1fr; }
+  .rooms-intro { grid-template-columns:1fr; gap:20px; }
+  .rooms-grid  { grid-template-columns:1fr; }
+  .room-card.offset { margin-top:0; }
+  .room-card.featured .room-img img { height:220px; }
+  .amenities-layout { grid-template-columns:1fr; gap:40px; }
+  .amenities-img { position:static; }
+  .location-layout { grid-template-columns:1fr; gap:40px; }
+  .map-frame { height:260px; }
+  .booking-inner { grid-template-columns:1fr; gap:44px; }
+  .f-row { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr; gap:32px; }
+  .footer-bottom { flex-direction:column; text-align:center; }
+  .nav-call { display:none; }
+}
+
+@media (max-width:480px) {
+  .hero-h1 { font-size:clamp(2.1rem,9vw,2.9rem); }
+}
+
+/* ─── REDUCED MOTION ─── */
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+}
+
+/* ─── ANNOUNCEMENT BAR ─── */
+.announce-bar {
+  background: var(--ink);
+  border-top: 1px solid rgba(217,122,43,.15);
+  border-bottom: 1px solid rgba(217,122,43,.15);
+  padding: 13px var(--pad-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.announce-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.announce-dot {
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(217,122,43,.2);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(217,122,43,.2); }
+  50%       { box-shadow: 0 0 0 6px rgba(217,122,43,.08); }
+}
+.announce-text {
+  font-size: .72rem;
+  color: rgba(255,255,255,.55);
+  font-weight: 300;
+  letter-spacing: .02em;
+  line-height: 1.5;
+}
+.announce-text strong {
+  color: rgba(255,255,255,.88);
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+.announce-cta {
+  font-size: .62rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--accent);
+  border: 1px solid rgba(217,122,43,.3);
+  padding: 8px 20px;
+  border-radius: 40px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all .25s;
+}
+.announce-cta:hover {
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+}
+@media (max-width: 768px) {
+  .announce-bar { justify-content: flex-start; gap: 12px; }
+  .announce-cta { width: 100%; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSORS -->
+<div class="cur cur-dot" id="curDot"></div>
+<div class="cur cur-ring" id="curRing"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Destiny<sup>Girls Hostel</sup></a>
+  <div class="nav-right">
+    <a href="tel:+919981614973" class="nav-call">+91 99816 14973</a>
+    <a href="#booking" class="nav-book">Schedule a Tour</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" id="hEyebrow"><span id="typedText"></span></div>
+    <h1 class="hero-h1" id="hH1">Safe. <em>Comfortable.</em><br><span style="font-weight:700">Trusted.</span></h1>
+    <p class="hero-sub" id="hSub"><strong style="color:rgba(255,255,255,.85);font-weight:500;font-size:1.05em">A Home Away From Home</strong><br>Safe accommodation for female students &amp; working professionals in Indore — with nutritious meals, modern facilities, and a community that feels like family.</p>
+    <div class="hero-cta" id="hCta">
+      <a href="#booking" class="btn-primary">Schedule Your Tour</a>
+      <a href="tel:+919981614973" class="btn-ghost">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.56.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.56 1 1 0 01-.25 1.01z"/></svg>
+        Call Now
+      </a>
+    </div>
+  </div>
+  <div class="hero-rating" id="hRating">
+    <div class="hero-rating-num">4.7</div>
+    <div class="hero-rating-stars">★★★★★</div>
+    <div class="hero-rating-sub">125 Reviews</div>
+  </div>
+</section>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce-bar">
+  <div class="announce-left">
+    <span class="announce-dot"></span>
+    <p class="announce-text">
+      <strong>Limited seats available</strong> &nbsp;·&nbsp; Fast filling due to new campus openings nearby
+    </p>
+  </div>
+  <a href="#booking" class="announce-cta">Book Your Seat Now</a>
+</div>
+
+<!-- MEANING STRIP -->
+<div class="meaning-strip">
+  <div class="meaning-word">Destiny</div>
+  <div class="meaning-sep"></div>
+  <p class="meaning-text">
+    <strong>A Home Away From Home 🏠</strong> &nbsp;·&nbsp; Bhawarkua, Indore &nbsp;&nbsp;
+    A hostel built around what matters — security, clean food, a peaceful study environment, and the freedom to focus on your future.
+  </p>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-n"><span data-count="140">0</span>+</span>
+    <div class="stat-l">Rooms</div>
+  </div>
+  <div class="stat">
+    <span class="stat-n"><span data-count="9">0</span>+</span>
+    <div class="stat-l">Campus Buildings</div>
+  </div>
+  <div class="stat">
+    <span class="stat-n"><span data-count="400">0</span>+</span>
+    <div class="stat-l">Students &amp; Professionals Served</div>
+  </div>
+  <div class="stat">
+    <span class="stat-n"><span data-count="25">0</span>+</span>
+    <div class="stat-l">Dedicated Staff Members</div>
+  </div>
+</div>
+
+<!-- WHY DESTINY -->
+<section class="section">
+  <div class="why-intro">
+    <div class="reveal"><span class="label-tag">Why Destiny</span></div>
+    <div class="reveal"><h2 class="heading-xl split-heading">Built for the<br>Modern Woman</h2></div>
+    <div class="reveal"><p class="body-text" style="margin-top:12px">Not just a PG. Destiny Girls Hostel is Indore's trusted accommodation for female students and working professionals — designed around safety, quality food, clean living, and a community that feels like home.</p></div>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+      <div class="why-text">
+        <h3>24×7 Female Warden</h3>
+        <p>A dedicated female warden on-site round the clock, plus security guard and CCTV across all areas. Safety you can feel the moment you walk in.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="why-text">
+        <h3>Well Furnished Rooms</h3>
+        <p>Wooden bed, study table, chair, and almirah in every room. Spacious, clean, and properly equipped — a space that's genuinely yours.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+      <div class="why-text">
+        <h3>5 Meals Daily</h3>
+        <p>Morning tea, breakfast, lunch, evening tea, and dinner — all home-style, fresh, and hygienic. Proper food, not canteen food.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14"/><path d="M4.93 4.93a10 10 0 000 14.14"/></svg></div>
+      <div class="why-text">
+        <h3>High-Speed WiFi</h3>
+        <p>Unlimited WiFi included. Whether it's online classes or late-night deadlines, connectivity is never an excuse.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div class="why-text">
+        <h3>Prime Bhawarkua Location</h3>
+        <p>In front of Bak Bak Cafe, Sector B, Bholaram Ustad Marg — centrally located in Bhawarkua, Indore. Easy access to colleges and workplaces.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="why-text">
+        <h3>All-Inclusive Pricing</h3>
+        <p>Food and electricity included in every plan. Starting from ₹5,700/month — transparent, flat monthly pricing with no surprise bills.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <div class="why-text">
+        <h3>Safe Environment for Girls</h3>
+        <p>Exclusively for female students and working professionals — a trusted, secure, and respectful community that feels like a second family.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
+      <div class="why-text">
+        <h3>Study-Friendly Atmosphere</h3>
+        <p>Individual study tables, quiet hours, RO water, and a peaceful environment built for focus. Everything you need to build your future.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section" id="about" style="background:var(--canvas)">
+  <div class="about-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;">
+    <div>
+      <div class="reveal"><span class="label-tag">About Us</span></div>
+      <div class="reveal"><h2 class="heading-xl split-heading">About Destiny<br>Girls Hostel</h2></div>
+      <div class="reveal" style="margin-top:16px">
+        <p class="body-text">At Destiny Girls Hostel, we provide a safe, comfortable, and supportive living environment designed especially for students and working professionals. Our hostel combines modern facilities, a peaceful atmosphere, and a strong sense of community to ensure every resident feels at home.</p>
+        <p class="body-text" style="margin-top:18px">We focus on creating a secure and welcoming space where residents can pursue their academic, professional, and personal goals with confidence. From clean and comfortable accommodation to nutritious food and dedicated support services, every aspect of our hostel is designed to make life easier and more enjoyable.</p>
+      </div>
+      <div style="margin-top:36px">
+        <div class="am-list" style="opacity:1!important;transform:none!important">
+          <div class="am-row" style="opacity:1"><span class="am-row-name"><span class="am-dot"></span>Safety &amp; Security</span></div>
+          <div class="am-row" style="opacity:1"><span class="am-row-name"><span class="am-dot"></span>Comfortable &amp; Clean Accommodation</span></div>
+          <div class="am-row" style="opacity:1"><span class="am-row-name"><span class="am-dot"></span>Peaceful Study Environment</span></div>
+          <div class="am-row" style="opacity:1"><span class="am-row-name"><span class="am-dot"></span>Recreational &amp; Social Areas</span></div>
+          <div class="am-row" style="opacity:1"><span class="am-row-name"><span class="am-dot"></span>Quality Food at Affordable Prices</span></div>
+          <div class="am-row" style="opacity:1"><span class="am-row-name"><span class="am-dot"></span>Supportive &amp; Friendly Staff</span></div>
+          <div class="am-row" style="opacity:1"><span class="am-row-name"><span class="am-dot"></span>Counselling &amp; Guidance Support</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:32px">
+      <!-- Vision -->
+      <div class="reveal scale-in" style="background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:clamp(26px,3vw,42px);border-top:2px solid var(--accent)">
+        <span class="label-tag" style="margin-bottom:14px">Our Vision</span>
+        <p style="font-size:.95rem;line-height:2;color:var(--ink-60);font-weight:300;letter-spacing:.012em">To become the most trusted and preferred girls' hostel in Indore by providing a safe, comfortable, disciplined, and growth-oriented living environment where every student and working professional can focus on her goals and build a successful future.</p>
+      </div>
+      <!-- Mission -->
+      <div class="reveal scale-in" style="background:var(--dark);border-radius:var(--r);padding:clamp(26px,3vw,42px)">
+        <span class="label-tag" style="margin-bottom:14px">Our Mission</span>
+        <p style="font-size:.95rem;line-height:2;color:rgba(255,255,255,.42);font-weight:300;letter-spacing:.012em">To provide a safe, comfortable, and welcoming home for students and working professionals. We are dedicated to creating a peaceful environment, offering quality facilities and nutritious food, and supporting every resident in achieving her academic, professional, and personal goals.</p>
+        <p style="font-size:.88rem;line-height:1.8;color:rgba(255,255,255,.6);font-weight:500;margin-top:16px;letter-spacing:.01em">Our mission is to be a trusted home away from home where dreams are nurtured and success begins.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER SECTION -->
+<section class="section section-dark" id="founder">
+  <div class="founder-grid" style="display:grid;grid-template-columns:1fr 1.6fr;gap:60px;align-items:center;">
+    <!-- Founder Photo -->
+    <div class="reveal scale-in" style="display:flex;flex-direction:column;align-items:center;gap:20px">
+      <div style="width:clamp(200px,22vw,280px);height:clamp(200px,22vw,280px);border-radius:50%;overflow:hidden;border:3px solid var(--accent);box-shadow:0 0 0 8px rgba(217,122,43,.12);flex-shrink:0">
+        <img src="https://i.ibb.co/8DXJhRc8/IMG-20260603-WA0011.jpg" alt="Sachin Patel — Founder, Destiny Girls Hostel" style="width:100%;height:100%;object-fit:cover;display:block">
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:1.05rem;font-weight:600;color:var(--white);letter-spacing:.01em">Sachin Patel</div>
+        <div style="font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-top:4px">Founder</div>
+      </div>
+    </div>
+    <!-- Founder Message -->
+    <div>
+      <div class="reveal"><span class="label-tag">Founder Message</span></div>
+      <div class="reveal"><h2 class="heading-xl white split-heading" style="margin-bottom:24px">A Word From<br>Our Founder</h2></div>
+      <div class="reveal">
+        <p class="body-text white" style="font-size:1rem;line-height:2.1;max-width:520px">Having played a key role in the growth and success of Destiny Girls Hostel, I remain committed to continuous improvement, resident satisfaction, and maintaining the highest standards of quality and service.</p>
+        <p class="body-text white" style="margin-top:18px;font-size:1rem;line-height:2.1;max-width:520px">My vision is to ensure that every resident experiences a safe, comfortable, and supportive environment that truly feels like a second home while pursuing her educational and professional aspirations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="gallery-header">
+    <div class="reveal"><span class="label-tag">Gallery</span></div>
+    <div class="reveal"><h2 class="heading-xl white split-heading">Life at Destiny</h2></div>
+  </div>
+  <div class="gallery-strip" id="galleryStrip">
+    <div class="g-frame w"><img src="https://i.ibb.co/0y9M8mFC/IMG-20260527-WA0017.jpg" alt="Destiny Girls Hostel room" loading="lazy"><div class="g-overlay"></div><div class="g-clip"></div></div>
+    <div class="g-frame t"><img src="https://i.ibb.co/84KXYbmX/IMG-20260527-WA0016.jpg" alt="Destiny Girls Hostel interior" loading="lazy"><div class="g-overlay"></div><div class="g-clip"></div></div>
+    <div class="g-frame s"><img src="https://i.ibb.co/Jj283CJD/IMG-20260531-WA0002.jpg" alt="Destiny Girls Hostel area" loading="lazy"><div class="g-overlay"></div><div class="g-clip"></div></div>
+    <div class="g-frame s"><img src="https://i.ibb.co/fzfJZg1j/IMG-20260527-WA0014.jpg" alt="Destiny Girls Hostel living space" loading="lazy"><div class="g-overlay"></div><div class="g-clip"></div></div>
+  </div>
+  <div class="gallery-hint">Drag to explore ←→</div>
+</section>
+
+<!-- ROOMS -->
+<section class="section" id="rooms" style="background:var(--canvas)">
+  <div class="rooms-intro">
+    <div>
+      <div class="reveal"><span class="label-tag">Room Types</span></div>
+      <div class="reveal"><h2 class="heading-xl split-heading">Choose Your Space</h2></div>
+    </div>
+    <div class="reveal">
+      <p class="body-text">Every room at Destiny is fully furnished with a wooden bed, study table, chair, and almirah. Food and electricity included in all plans. Three sharing options — same quality, different price points. <strong style="color:var(--accent)">Limited seats available.</strong></p>
+    </div>
+  </div>
+
+  <div class="rooms-grid">
+    <div class="room-card featured reveal" data-tilt data-tilt-max="4" data-tilt-speed="400" data-tilt-glare="false">
+      <div class="room-img">
+        <img src="https://i.ibb.co/sJ5SXwM2/IMG-20260531-WA0004.jpg" alt="Triple Sharing Room" loading="lazy">
+        <span class="room-badge">Best Value</span>
+      </div>
+      <div class="room-body">
+        <div class="room-price">₹5,700 <span>/ month</span></div>
+        <div class="room-name">Triple Sharing · 3 Girls</div>
+        <ul class="room-features">
+          <li>Wooden bed per person</li>
+          <li>Study table &amp; almirah</li>
+          <li>Food &amp; electricity included</li>
+          <li>Great value for students</li>
+          <li>WiFi + RO water</li>
+        </ul>
+        <a href="#booking" class="btn-enquire">Reserve Your Spot</a>
+      </div>
+    </div>
+    <div class="room-card offset reveal" data-tilt data-tilt-max="4" data-tilt-speed="400" data-tilt-glare="false">
+      <div class="room-img">
+        <img src="https://i.ibb.co/TfxfYpd/IMG-20260531-WA0003.jpg" alt="Double Sharing Room" loading="lazy">
+        <span class="room-badge">Popular</span>
+      </div>
+      <div class="room-body">
+        <div class="room-price">₹6,200 <span>/ month</span></div>
+        <div class="room-name">Double Sharing · 2 Girls</div>
+        <ul class="room-features">
+          <li>Wooden bed per person</li>
+          <li>Study table &amp; almirah</li>
+          <li>Food &amp; electricity included</li>
+          <li>WiFi + RO water</li>
+        </ul>
+        <a href="#booking" class="btn-enquire">Reserve Your Spot</a>
+      </div>
+    </div>
+    <div class="room-card reveal" data-tilt data-tilt-max="4" data-tilt-speed="400" data-tilt-glare="false">
+      <div class="room-img">
+        <img src="https://i.ibb.co/qFRdR0Jj/IMG-20260527-WA0020.jpg" alt="Single Room" loading="lazy">
+        <span class="room-badge">Most Private</span>
+      </div>
+      <div class="room-body">
+        <div class="room-price">₹12,000 <span>/ month</span></div>
+        <div class="room-name">Single Room · 1 Girl</div>
+        <ul class="room-features">
+          <li>Wooden bed, study table &amp; chair</li>
+          <li>Almirah &amp; personal space</li>
+          <li>Food &amp; electricity included</li>
+          <li>All facilities included</li>
+          <li>WiFi + RO water + Geyser</li>
+        </ul>
+        <a href="#booking" class="btn-enquire">Reserve Your Spot</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES & AMENITIES GRID -->
+<section class="section" style="background:var(--white)" id="facilities">
+  <div class="reveal" style="margin-bottom:36px;padding-bottom:36px;border-bottom:1px solid var(--border)">
+    <div style="font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--ink-30);font-weight:500;margin-bottom:8px">A Legacy of Care for Over</div>
+    <div style="font-size:clamp(2rem,5vw,3.2rem);font-weight:700;color:var(--accent);letter-spacing:-.02em;line-height:1.1">5 <span style="font-size:clamp(1rem,2.5vw,1.6rem);font-weight:300;color:var(--ink-60)">Years</span></div>
+  </div>
+  <div class="reveal"><span class="label-tag">Facilities &amp; Amenities</span></div>
+  <div class="reveal"><h2 class="heading-xl split-heading">Everything You<br>Need, Included</h2></div>
+  <div class="reveal" style="margin-top:10px">
+    <p class="body-text">From safety to comfort, study to recreation — every facility at Destiny is designed to give you a worry-free life so you can focus on what matters most.</p>
+  </div>
+
+  <div class="facilities-grid">
+    <!-- Safety & Security -->
+    <div class="fac-card">
+      <div class="fac-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      </div>
+      <div class="fac-title">Safety &amp; Security</div>
+      <ul class="fac-items">
+        <li>24×7 Security Monitoring</li>
+        <li>Secure Premises &amp; CCTV</li>
+        <li>Safe Environment for Residents</li>
+        <li>Female Warden On-Site</li>
+      </ul>
+    </div>
+    <!-- Comfortable Living -->
+    <div class="fac-card">
+      <div class="fac-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="fac-title">Comfortable Living</div>
+      <ul class="fac-items">
+        <li>Fully Furnished Rooms</li>
+        <li>Daily Housekeeping</li>
+        <li>Clean &amp; Hygienic Environment</li>
+        <li>Power Backup</li>
+      </ul>
+    </div>
+    <!-- Study & Growth -->
+    <div class="fac-card">
+      <div class="fac-icon">
+        <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+      </div>
+      <div class="fac-title">Study &amp; Growth</div>
+      <ul class="fac-items">
+        <li>Peaceful Study Environment</li>
+        <li>Individual Study Tables</li>
+        <li>Counselling &amp; Guidance Support</li>
+        <li>Student-Friendly Atmosphere</li>
+      </ul>
+    </div>
+    <!-- Food & Wellness -->
+    <div class="fac-card">
+      <div class="fac-icon">
+        <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      </div>
+      <div class="fac-title">Food &amp; Wellness</div>
+      <ul class="fac-items">
+        <li>Nutritious Home-Style Meals</li>
+        <li>5 Meals Daily — Best Quality</li>
+        <li>Affordable Prices Included</li>
+        <li>24×7 Medical Support</li>
+      </ul>
+    </div>
+    <!-- Convenience -->
+    <div class="fac-card">
+      <div class="fac-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14"/><path d="M4.93 4.93a10 10 0 000 14.14"/></svg>
+      </div>
+      <div class="fac-title">Convenience</div>
+      <ul class="fac-items">
+        <li>High-Speed Wi-Fi</li>
+        <li>Parking Facility</li>
+        <li>Laundry Support</li>
+        <li>RO Drinking Water 24×7</li>
+      </ul>
+    </div>
+    <!-- Community & Recreation -->
+    <div class="fac-card">
+      <div class="fac-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="fac-title">Community &amp; Recreation</div>
+      <ul class="fac-items">
+        <li>Recreational Spaces</li>
+        <li>Social Interaction Areas</li>
+        <li>Friendly &amp; Supportive Community</li>
+        <li>TV &amp; Common Room</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="section" style="background:var(--canvas)">
+  <div class="amenities-layout">
+    <div class="amenities-img reveal scale-in">
+      <img src="https://i.ibb.co/4ZVS0KqQ/IMG-20260527-WA0019.jpg" alt="Destiny Girls Hostel common area" loading="lazy">
+    </div>
+    <div>
+      <div class="reveal"><span class="label-tag">What's Included</span></div>
+      <div class="reveal"><h2 class="heading-xl split-heading">Every Comfort,<br>Considered</h2></div>
+      <div class="reveal" style="margin-top:30px">
+        <div class="am-list">
+          <div class="am-row"><span class="am-row-name"><span class="am-dot"></span>Wooden Bed</span><span class="am-row-badge">Every Room</span></div>
+          <div class="am-row"><span class="am-row-name"><span class="am-dot"></span>Study Table &amp; Chair</span><span class="am-row-badge">Per Person</span></div>
+          <div class="am-row"><span class="am-row-name"><span class="am-dot"></span>Almirah</span><span class="am-row-badge">Per Person</span></div>
+          <div class="am-row"><span class="am-row-name"><span class="am-dot"></span>High-Speed WiFi</span><span class="am-row-badge">Included</span></div>
+          <div class="am-row"><span class="am-row-name"><span class="am-dot"></span>RO Drinking Water</span><span class="am-row-badge">24×7</span></div>
+          <div class="am-row"><span class="am-row-name"><span class="am-dot"></span>Geyser</span><span class="am-row-badge">Hot Water</span></div>
+          <div class="am-row"><span class="am-row-name"><span class="am-dot"></span>Washing Machine</span><span class="am-row-badge">Included</span></div>
+          <div class="am-row"><span class="am-row-name"><span class="am-dot"></span>Refrigerator</span><span class="am-row-badge">Shared</span></div>
+          <div class="am-row"><span class="am-row-name"><span class="am-dot"></span>TV</span><span class="am-row-badge">Common Area</span></div>
+          <div class="am-row"><span class="am-row-name"><span class="am-dot"></span>Water Cooler</span><span class="am-row-badge">Available</span></div>
+          <div class="am-row"><span class="am-row-name"><span class="am-dot"></span>Iron &amp; Induction</span><span class="am-row-badge">On Request</span></div>
+          <div class="am-row"><span class="am-row-name"><span class="am-dot"></span>CCTV Surveillance</span><span class="am-row-badge">All Areas</span></div>
+          <div class="am-row"><span class="am-row-name"><span class="am-dot"></span>Security Guard</span><span class="am-row-badge">On Site</span></div>
+          <div class="am-row"><span class="am-row-name"><span class="am-dot"></span>Newspaper &amp; Magazines</span><span class="am-row-badge">Daily</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section" id="location" style="background:var(--canvas)">
+  <div class="reveal"><span class="label-tag">Find Us</span></div>
+  <div class="reveal"><h2 class="heading-xl split-heading" style="margin-bottom:48px">Perfectly Located</h2></div>
+  <div class="location-layout">
+    <div>
+      <div class="contact-stack">
+        <div class="contact-row">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="c-body">
+            <strong>Address</strong>
+            <p>In front of Bak Bak Cafe, 40 Sector B,<br>Bholaram Ustad Marg, Behind Meera Garden,<br>Bhawarkua, Sarvanand Nagar,<br>Indore, Madhya Pradesh 452001</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div class="c-body">
+            <strong>Phone</strong>
+            <a href="tel:+919981614973">+91 99816 14973</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="c-body">
+            <strong>Timing</strong>
+            <p>6:00 AM – 11:00 PM<br>Gate closes at 11:00 PM</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg></div>
+          <div class="c-body">
+            <strong>Additional Branch</strong>
+            <p>Indrapuri Main Road, Bhawarkua — ₹6,000/month</p>
+          </div>
+        </div>
+      </div>
+      <a href="https://wa.me/919981614973?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Destiny%20Girls%20Hostel" target="_blank" class="btn-ghost-dark" style="margin-top:32px">Chat on WhatsApp</a>
+    </div>
+    <div class="map-frame reveal scale-in">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3680.2!2d75.8560!3d22.7052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fd4f4b6f1234%3A0xabc123def456!2sBhawarkua%2C+Indore%2C+Madhya+Pradesh+452001!5e0!3m2!1sen!2sin!4v1716000000001"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Destiny Girls Hostel — Bhawarkua, Indore">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="booking-section" id="booking">
+  <div class="booking-inner">
+    <div>
+      <div class="reveal"><span class="label-tag">Book a Visit</span></div>
+      <div class="reveal"><h2 class="heading-xl white split-heading">Seats Are<br>Filling Fast</h2></div>
+      <div class="reveal" style="margin-top:16px">
+        <p class="body-text white">Demand is increasing with new campus openings nearby. Contact us today to check availability and schedule a visit — we'll show you around personally.</p>
+      </div>
+      <div class="booking-bullets reveal">
+        <div class="booking-bullet">Limited seats available — act before it's full</div>
+        <div class="booking-bullet">Flexible move-in dates available</div>
+        <div class="booking-bullet">Food &amp; electricity included in all plans</div>
+      </div>
+    </div>
+    <div class="form-card reveal scale-in">
+      <div class="f-row">
+        <div class="fg"><label>Your Name</label><input type="text" id="f-name" placeholder="Full name" autocomplete="name"></div>
+        <div class="fg"><label>Phone</label><input type="tel" id="f-phone" placeholder="+91 XXXXX XXXXX" autocomplete="tel"></div>
+      </div>
+      <div class="f-row">
+        <div class="fg"><label>Email</label><input type="email" id="f-email" placeholder="your@email.com" autocomplete="email"></div>
+        <div class="fg">
+          <label>Room Type</label>
+          <select id="f-room">
+            <option value="">Select preference…</option>
+            <option>Triple Sharing — ₹5,700/mo</option>
+            <option>Double Sharing — ₹6,200/mo</option>
+            <option>Single Room — ₹12,000/mo</option>
+            <option>Indrapuri Branch — ₹6,000/mo</option>
+          </select>
+        </div>
+      </div>
+      <div class="f-row full">
+        <div class="fg">
+          <label>Message</label>
+          <textarea id="f-req" placeholder="Preferred move-in date, any questions…"></textarea>
+        </div>
+      </div>
+      <button class="btn-send" onclick="sendEnquiry()">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Destiny</div>
+      <p class="footer-desc">Safe, comfortable, affordable accommodation for female students &amp; working professionals in Bhawarkua, Indore. Food &amp; electricity included.</p>
+      <div class="footer-socials">
+        <a href="#" class="soc" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" class="soc" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Quick Links</p>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#booking">Schedule a Tour</a></li>
+        <li><a href="tel:+919981614973">Call Us</a></li>
+        <li><a href="https://wa.me/919981614973">WhatsApp</a></li>
+        <li><a href="#location">Find Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Rooms</p>
+      <ul>
+        <li><a href="#rooms">Triple Sharing — ₹5,700</a></li>
+        <li><a href="#rooms">Double Sharing — ₹6,200</a></li>
+        <li><a href="#rooms">Single Room — ₹12,000</a></li>
+        <li><a href="#rooms">Indrapuri Branch — ₹6,000</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Destiny Girls Hostel, Indore</span>
+    <span>40 Sector B, Bholaram Ustad Marg, Bhawarkua</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919981614973?text=Hi%2C%20I'd%20like%20to%20know%20more%20about%20Destiny%20Girls%20Hostel" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- LIGHTBOX -->
+<div class="lbx" id="lbx">
+  <button class="lbx-close" onclick="closeLbx()">×</button>
+  <img id="lbxImg" src="" alt="">
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════
+   LENIS SMOOTH SCROLL + GSAP INTEGRATION
+══════════════════════════════════════════════════ */
+const lenis = new Lenis({
+  duration: 1.3,
+  easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  smoothWheel: true,
+  touchMultiplier: 1.5,
+});
+
+function rafLenis(time) {
+  lenis.raf(time);
+  requestAnimationFrame(rafLenis);
+}
+requestAnimationFrame(rafLenis);
+
+// Wire Lenis into ScrollTrigger
+gsap.registerPlugin(ScrollTrigger);
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(time => lenis.raf(time * 1000));
+gsap.ticker.lagSmoothing(0);
+
+/* ══════════════════════════════════════════════════
+   TYPEWRITER — hero eyebrow
+══════════════════════════════════════════════════ */
+function typeWriter(el, text, speed, cb) {
+  let i = 0;
+  el.textContent = '';
+  function tick() {
+    if (i < text.length) {
+      el.textContent += text.charAt(i++);
+      setTimeout(tick, speed);
+    } else {
+      // remove blinking cursor after finish
+      el.style.setProperty('--after-content', 'none');
+      if (cb) cb();
+    }
+  }
+  tick();
+}
+
+/* ══════════════════════════════════════════════════
+   HERO ENTRANCE — sequential
+══════════════════════════════════════════════════ */
+const heroTl = gsap.timeline({ delay: 0.12 });
+heroTl
+  .to('#hEyebrow', { opacity:1, y:0, duration:.7, ease:'power3.out',
+    onComplete: () => {
+      const typed = document.getElementById('typedText');
+      typeWriter(typed, "Destiny Girls Hostel — Bhawarkua, Indore", 52);
+    }
+  })
+  .call(() => {
+    // Word-by-word reveal for hero h1
+    const h1 = document.getElementById('hH1');
+    const words = h1.querySelectorAll ? [] : [];
+    // manual split since hero h1 has mixed HTML
+    const rawNodes = [];
+    h1.childNodes.forEach(n => {
+      if (n.nodeType === 3 && n.textContent.trim()) rawNodes.push(n);
+      else if (n.tagName) rawNodes.push(n);
+    });
+    // Simple char-stagger via GSAP on the whole h1
+    gsap.to('#hH1', { opacity:1, y:0, duration:0 }); // make visible first
+    gsap.from('#hH1', { clipPath:'inset(0 100% 0 0)', duration:1.1, ease:'power4.out' });
+  }, null, '-=.3')
+  .to('#hH1', { opacity:1, y:0, duration:.01 }, '<')
+  .to('#hSub',    { opacity:1, y:0, duration:.7, ease:'power3.out' }, '-=.4')
+  .to('#hCta',    { opacity:1, y:0, duration:.6, ease:'power3.out' }, '-=.4')
+  .to('#hRating', { opacity:1,      duration:.5, ease:'power2.out' }, '-=.3');
+
+/* ── HERO PARALLAX ── */
+if (window.matchMedia('(min-width:769px)').matches) {
+  gsap.to('#heroBg', {
+    yPercent: -14,
+    ease: 'none',
+    scrollTrigger: { trigger:'.hero', start:'top top', end:'bottom top', scrub:true }
+  });
+}
+
+/* ══════════════════════════════════════════════════
+   SPLITTING.JS — word-reveal on all .split-heading
+══════════════════════════════════════════════════ */
+document.querySelectorAll('.split-heading').forEach(el => {
+  // Split by words
+  const text = el.innerHTML;
+  const isWhite = el.classList.contains('white');
+  
+  // Simple approach: wrap each word in a span with overflow:hidden wrapper
+  const words = [];
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+  const textNodes = [];
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.textContent.trim()) textNodes.push(node);
+  }
+  
+  textNodes.forEach(tn => {
+    const wordArr = tn.textContent.split(' ').filter(w => w);
+    const frag = document.createDocumentFragment();
+    wordArr.forEach((w, i) => {
+      const wrapper = document.createElement('span');
+      wrapper.style.cssText = 'display:inline-block;overflow:hidden;vertical-align:bottom;';
+      const inner = document.createElement('span');
+      inner.style.cssText = 'display:inline-block;transform:translateY(110%);';
+      inner.textContent = w;
+      inner.classList.add('split-word');
+      wrapper.appendChild(inner);
+      frag.appendChild(wrapper);
+      if (i < wordArr.length - 1) frag.appendChild(document.createTextNode(' '));
+    });
+    tn.replaceWith(frag);
+  });
+
+  // Apply first/last word weight rhythm
+  const allWords = el.querySelectorAll('.split-word');
+  if (allWords.length >= 2) {
+    allWords[0].style.fontWeight = '700';
+    allWords[allWords.length - 1].style.fontWeight = '700';
+    for (let i = 1; i < allWords.length - 1; i++) {
+      allWords[i].style.fontWeight = '200';
+    }
+  }
+
+  // GSAP ScrollTrigger word reveal
+  gsap.to(el.querySelectorAll('.split-word'), {
+    y: 0,
+    duration: .75,
+    stagger: .055,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: el,
+      start: 'top 88%',
+      once: true
+    }
+  });
+});
+
+/* ══════════════════════════════════════════════════
+   SCROLL REVEALS
+══════════════════════════════════════════════════ */
+document.querySelectorAll('.reveal').forEach(el => {
+  const fromLeft  = el.classList.contains('from-left');
+  const fromRight = el.classList.contains('from-right');
+  const scaleIn   = el.classList.contains('scale-in');
+  const from = {
+    opacity:0,
+    y:(fromLeft || fromRight || scaleIn) ? 0 : 26,
+    x:fromLeft ? -30 : fromRight ? 30 : 0,
+    scale:scaleIn ? .97 : 1,
+  };
+  gsap.fromTo(el, from, {
+    opacity:1, y:0, x:0, scale:1,
+    duration:.8,
+    ease:'power3.out',
+    scrollTrigger:{ trigger:el, start:'top 90%', once:true }
+  });
+});
+
+/* ── FACILITIES GRID STAGGER ── */
+gsap.from('.fac-card', {
+  opacity:0, y:28, duration:.6, stagger:.055, ease:'power2.out',
+  scrollTrigger:{ trigger:'.facilities-grid', start:'top 84%', once:true }
+});
+
+/* ── WHY CARDS STAGGER ── */
+gsap.from('.why-card', {
+  opacity:0, y:28, duration:.6, stagger:.055, ease:'power2.out',
+  scrollTrigger:{ trigger:'.why-grid', start:'top 84%', once:true }
+});
+
+/* ── ROOM CARDS ── */
+gsap.from('.room-card', {
+  opacity:0, y:40, duration:.7, stagger:.09, ease:'power3.out',
+  scrollTrigger:{ trigger:'.rooms-grid', start:'top 86%', once:true }
+});
+
+/* ── AMENITY ROWS ── */
+document.querySelectorAll('.am-list').forEach(list => {
+  gsap.from(list.querySelectorAll('.am-row'), {
+    opacity:0, x:-10, duration:.38, stagger:.03, ease:'power2.out',
+    scrollTrigger:{ trigger:list, start:'top 88%', once:true }
+  });
+});
+
+/* ══════════════════════════════════════════════════
+   GALLERY — clip-path reveal on scroll
+══════════════════════════════════════════════════ */
+const galObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('revealed'), i * 80);
+      galObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.g-frame').forEach(f => galObs.observe(f));
+
+/* ══════════════════════════════════════════════════
+   UNDERLINE WIPE
+══════════════════════════════════════════════════ */
+const uwObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('wiped'); uwObs.unobserve(e.target); }
+  });
+}, { threshold: 0.6 });
+document.querySelectorAll('.underline-wipe').forEach(el => uwObs.observe(el));
+
+/* ══════════════════════════════════════════════════
+   SCRAMBLE COUNTER — stats
+══════════════════════════════════════════════════ */
+function animCount(el) {
+  const target  = parseFloat(el.dataset.count);
+  const isFloat = String(target).includes('.');
+  const dur = 1800;
+  const steps = dur / 16;
+  let frame = 0;
+  const t = setInterval(() => {
+    frame++;
+    const progress = frame / steps;
+    const eased = 1 - Math.pow(1 - progress, 3); // cubic ease-out
+    const val = target * eased;
+    if (frame >= steps) {
+      el.textContent = isFloat ? target.toFixed(1) : target;
+      clearInterval(t); return;
+    }
+    el.textContent = isFloat ? val.toFixed(1) : Math.floor(val);
+  }, 16);
+}
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { animCount(e.target); cObs.unobserve(e.target); }
+  });
+}, { threshold:.5 });
+document.querySelectorAll('[data-count]').forEach(el => cObs.observe(el));
+
+/* ══════════════════════════════════════════════════
+   NAV SCROLL
+══════════════════════════════════════════════════ */
+const nav = document.getElementById('mainNav');
+lenis.on('scroll', ({ scroll }) => {
+  nav.classList.toggle('scrolled', scroll > 60);
+});
+
+/* ══════════════════════════════════════════════════
+   CUSTOM CURSOR
+══════════════════════════════════════════════════ */
+if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const dot  = document.getElementById('curDot');
+  const ring = document.getElementById('curRing');
+  let mx=0, my=0, rx=0, ry=0;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; }, { passive:true });
+  (function loop() {
+    rx += (mx-rx)*.14; ry += (my-ry)*.14;
+    dot.style.cssText  = `left:${mx}px;top:${my}px`;
+    ring.style.cssText = `left:${rx}px;top:${ry}px`;
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* ══════════════════════════════════════════════════
+   GALLERY DRAG
+══════════════════════════════════════════════════ */
+const strip = document.getElementById('galleryStrip');
+let isDown=false, startX, scrollLeft;
+strip.addEventListener('mousedown', e => {
+  isDown=true; startX=e.pageX-strip.offsetLeft; scrollLeft=strip.scrollLeft;
+  strip.style.userSelect='none';
+});
+strip.addEventListener('mouseleave', () => { isDown=false; });
+strip.addEventListener('mouseup',    () => { isDown=false; strip.style.userSelect=''; });
+strip.addEventListener('mousemove', e => {
+  if (!isDown) return; e.preventDefault();
+  strip.scrollLeft = scrollLeft - (e.pageX - strip.offsetLeft - startX) * 1.2;
+});
+
+/* ══════════════════════════════════════════════════
+   LIGHTBOX
+══════════════════════════════════════════════════ */
+document.querySelectorAll('.g-frame img').forEach(img => {
+  img.style.cursor = 'pointer';
+  img.addEventListener('click', () => {
+    document.getElementById('lbxImg').src = img.src;
+    document.getElementById('lbx').classList.add('on');
+  });
+});
+function closeLbx() { document.getElementById('lbx').classList.remove('on'); }
+document.getElementById('lbx').addEventListener('click', e => {
+  if (e.target !== document.getElementById('lbxImg')) closeLbx();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLbx(); });
+
+/* ══════════════════════════════════════════════════
+   VANILLA TILT — room cards
+══════════════════════════════════════════════════ */
+if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  VanillaTilt.init(document.querySelectorAll('[data-tilt]'), {
+    max: 4,
+    speed: 400,
+    glare: false,
+    perspective: 1200,
+  });
+}
+
+/* ══════════════════════════════════════════════════
+   ENQUIRY FORM → WHATSAPP
+══════════════════════════════════════════════════ */
+function sendEnquiry() {
+  const n = document.getElementById('f-name').value.trim();
+  const p = document.getElementById('f-phone').value.trim();
+  const e = document.getElementById('f-email').value.trim();
+  if (!n || !p) { alert('Please fill in your name and phone number.'); return; }
+  const r = document.getElementById('f-room').value;
+  const q = document.getElementById('f-req').value;
+  const msg = `Hi! I'd like to enquire about Destiny Girls Hostel.%0AName: ${encodeURIComponent(n)}%0APhone: ${encodeURIComponent(p)}%0AEmail: ${encodeURIComponent(e||'—')}%0ARoom: ${encodeURIComponent(r||'Not specified')}%0AMessage: ${encodeURIComponent(q||'—')}`;
+  window.open(`https://wa.me/919981614973?text=${msg}`, '_blank');
+}
+
+/* ══════════════════════════════════════════════════
+   SMOOTH ANCHOR SCROLL via Lenis
+══════════════════════════════════════════════════ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -80, duration: 1.4 });
+    }
+  });
+});
+</script>
+</body>
+</html>
